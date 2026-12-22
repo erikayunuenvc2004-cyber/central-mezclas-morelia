@@ -1,51 +1,69 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Modelo 3D, Central de Mezclas de Morelia</title>
-<meta name="author" content="Yunuen Calderón"><meta name="robots" content="noindex"><meta name="description" content="Anteproyecto arquitectónico y modelo 3D de la Central de Mezclas Estériles de Morelia">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<html lang="es"><head><meta charset="utf-8"><title>Central de Mezclas Estériles, Morelia</title>
+<meta name="author" content="Yunuen Calderón"><meta name="robots" content="noindex"><meta name="description" content="Anteproyecto arquitectónico de la Central de Mezclas Estériles de Morelia: planta, cortes, modelo 3D e imágenes.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="Central de Mezclas Estériles, Morelia"><meta property="og:image" content="v-exterior.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141413,#f2f1ec);--soft:light-dark(#5a5a56,#b5b4ad);--pan:light-dark(#fff,#262624);--con:light-dark(#d8d8d4,#3a3a37);--A:#e8743b;--B:#8a4bb3;--C:#2f8f5b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',Arial,sans-serif;overflow-x:clip}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.08;margin:0;font-weight:500}h2{font-size:30px;line-height:1.1;font-weight:500;margin:0 0 14px}
-button{font:500 15px 'Hanken Grotesk',Arial,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--con);background:var(--pan);color:var(--ink);cursor:pointer;border-radius:3px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible{outline:3px solid #2b7fd0;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--k0:#111;--g:#6d6d6b;--l:#cfcfcc;--p:#f4f4f3}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--k0);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}img{display:block;width:100%}
+h1,h2,h3,p,dl,dd,figure{margin:0}h1{font-size:clamp(34px,5.6vw,76px);font-weight:500;line-height:1;letter-spacing:-.025em}h2{font-size:clamp(24px,2.6vw,34px);font-weight:500;line-height:1.1;letter-spacing:-.01em}h3{font-size:18px;font-weight:600}
+.w{padding-inline:clamp(18px,4vw,64px)}.s{padding-block:clamp(56px,8vw,120px)}.r{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px clamp(24px,4vw,64px)}
+figcaption,.n{font-size:14px;color:var(--g);padding-top:10px}
+.m{filter:grayscale(1) contrast(1.04)}.col .m{filter:none}
+button{font:500 15px Archivo,Arial,sans-serif;min-height:44px;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(max-width:820px){.r{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head><body>
 <style>
-header{padding:18px 20px 12px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between}header p{margin:0;color:var(--soft)}
-#bar{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}#bar i{width:1px;background:var(--con);margin:4px 4px}
-#v{position:relative;height:min(76vh,820px);min-height:430px;background:#dfe3e4;overflow:hidden}
-#v canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#lab span{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.15 'Hanken Grotesk',Arial,sans-serif;color:#141413;background:#ffffffe0;padding:3px 6px;border-radius:2px;white-space:nowrap;border-bottom:3px solid var(--k)}
-#inf{position:absolute;left:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:var(--pan);color:var(--ink);padding:14px 16px;border-radius:3px;border-top:6px solid var(--k,#5a5a56)}
-#inf b{display:block;font-size:19px;line-height:1.2}#inf p{margin:4px 0 0;font-size:15px}#inf button{position:absolute;right:4px;top:4px;border:0;background:none;font-size:22px;width:44px;padding:0}#inf b{padding-right:36px}
-#pad{position:absolute;right:16px;bottom:16px;display:none;grid-template-columns:repeat(3,52px);gap:6px}#pad button{min-height:52px;padding:0;font-size:20px;touch-action:none}
-#msg{position:absolute;inset:0;display:grid;place-items:center;color:#141413;text-align:center;padding:20px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #111;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:56px;font-size:15px}nav b{font-weight:600;white-space:nowrap}nav div{display:flex;gap:clamp(14px,2.4vw,34px)}nav a{text-decoration:none;padding-block:12px}nav a:hover{text-decoration:underline}
+#h{padding-top:clamp(40px,6vw,88px)}#h .t{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;align-items:end;padding-bottom:clamp(28px,4vw,56px)}#h .t p{font-size:17px;max-width:44ch}
+#h img{aspect-ratio:21/10;object-fit:cover}
+#f{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid #111}#f div{padding:18px 12px 22px 0}#f dt{font-size:14px;color:var(--g)}#f dd{font-size:18px;font-weight:500;line-height:1.25}
+@media(max-width:820px){nav div a:nth-child(n+4){display:none}#h .t{grid-template-columns:minmax(0,1fr)}#h img{aspect-ratio:4/3}#f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){nav b{font-size:14px}}
 </style>
-<header><h1>Central de Mezclas Estériles de Morelia</h1><p>Anteproyecto. Ing. Erika Yunuen Calderón Vázquez</p></header>
-<div id="bar"></div>
-<div id="v"><div id="msg">Cargando el modelo…</div><canvas id="c" aria-label="Modelo 3D de la central"></canvas><div id="lab"></div><div id="inf" hidden></div>
-<div id="pad"><span></span><button data-k="w" aria-label="Avanzar">↑</button><span></span><button data-k="a" aria-label="Girar a la izquierda">↺</button><button data-k="s" aria-label="Retroceder">↓</button><button data-k="d" aria-label="Girar a la derecha">↻</button></div></div>
+<nav class="w"><b>Yunuen Calderón</b><div><a href="#planta">Planta</a><a href="#modelo">Modelo</a><a href="#planos">Planos</a><a href="#imagenes">Imágenes</a><a href="#archivos">Archivos</a></div></nav>
+<header id="h"><div class="w t"><h1>Central de Mezclas Estériles</h1><p>Anteproyecto para preparar nutrición parenteral, quimioterapia y antibióticos en tres líneas separadas, cada una con su antesala, su cabina y su propio aire.</p></div>
+<img class="m" src="v-exterior.jpg" alt="Vista de la fachada norte">
+<dl id="f" class="w"><div><dt>Ubicación</dt><dd>Morelia, Michoacán</dd></div><div><dt>Superficie construida</dt><dd>195.9 m²</dd></div><div><dt>Superficie útil</dt><dd>177.4 m²</dd></div><div><dt>Altura libre</dt><dd>2.74 m</dd></div><div><dt>Etapa</dt><dd>Anteproyecto</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl></header>
+<section id="planta" class="w s r"><div><h2>Planta</h2><p class="n">15.45 x 14.80 m. Almacenes al norte, líneas de preparación al centro y acondicionamiento al oriente.</p></div><figure><img class="m" src="d-planta.jpg" alt="Planta arquitectónica acotada"></figure></section>
 <style>
-#lin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}#lin button{border:0;border-radius:0;text-align:left;padding:20px;color:#fff;min-height:120px;font-weight:400;display:block}#lin b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}
-#pl{padding:44px 20px 30px;max-width:1320px;margin:auto}#pt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-#pw{overflow:auto;background:#fff;border:1px solid var(--con);max-height:86vh}#pw img{display:block;width:100%}#pw.z img{width:260%}#pw img{cursor:zoom-in}#pw.z img{cursor:zoom-out}
-footer{padding:20px;background:var(--con);color:var(--ink)}footer p{max-width:1280px;margin:0 auto}
+#modelo{background:var(--p)}#modelo .w{padding-block:clamp(40px,5vw,72px) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;align-items:end}#modelo .w p{max-width:46ch;color:var(--g)}
+#bar{display:flex;flex-wrap:wrap;gap:0 26px;padding:0 clamp(18px,4vw,64px) 8px}#bar button{border-bottom:2px solid transparent}#bar button[aria-pressed=true]{border-color:#111;font-weight:600}#bar button:disabled{color:#a5a5a2;cursor:default}#bar i{width:1px;background:var(--l);margin:12px 0}
+#v{position:relative;height:min(80vh,860px);min-height:440px;background:#f4f4f3;overflow:hidden}#v canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#lab span{position:absolute;left:0;top:0;pointer-events:none;font:500 13px/1.2 Archivo,Arial,sans-serif;background:#fffffff0;padding:3px 7px;white-space:nowrap}.col #lab span{border-bottom:3px solid var(--k)}
+#inf{position:absolute;left:clamp(18px,4vw,64px);bottom:24px;width:min(340px,calc(100% - 36px));background:#fff;padding:16px 18px;border-top:4px solid var(--k,#111)}#inf b{display:block;font-size:18px;font-weight:600;line-height:1.25;padding-right:34px}#inf p{margin-top:5px;font-size:15px}#inf button{position:absolute;right:4px;top:4px;width:44px;font-size:22px}
+#pad{position:absolute;right:18px;bottom:24px;display:none;grid-template-columns:repeat(3,52px);gap:4px}#pad button{height:52px;background:#fff;font-size:20px;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+#lin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,40px);padding-top:clamp(48px,6vw,88px);align-items:start}#lin button{display:block;text-align:left;font-weight:400;width:100%}#lin img{aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}#lin b{display:block;font-size:20px;font-weight:600;line-height:1.2;margin-bottom:4px}#lin em{font-style:normal;text-decoration:underline;text-underline-offset:4px;display:block;margin-top:8px}
+@media(max-width:820px){#lin{grid-template-columns:minmax(0,1fr)}#bar i{display:none}}
 </style>
-<div id="lin"><button data-r="13" style="background:#6f3a94"><b>Oncología</b>Cabina B2 (quimioterapia, hematooncológicos y biológicos)</button><button data-r="15" style="background:#b8501c"><b>Nutrición, hematología y sueros</b>Campana de flujo laminar (nutrición parenteral, sueros y hematológicos no citotóxicos)</button><button data-r="17" style="background:#237047"><b>Antibióticos</b>Cabina A2 (penicilinas y cefalosporinas)</button></div>
-<style>#ga{padding:44px 20px 0;max-width:1320px;margin:auto}#gg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}#gg figure{margin:0;grid-column:span 2}#gg figure:first-child{grid-column:1/-1}#gg img{display:block;width:100%;aspect-ratio:18/11;object-fit:cover}#gg figure:first-child img{aspect-ratio:16/9}figcaption{font-size:15px;padding:6px 0 4px}@media(max-width:760px){#gg figure{grid-column:1/-1}}</style>
-<section id="ga"><h2>Vistas</h2><div id="gg"></div></section>
-<section id="pl"><h2>Planos</h2><p style="margin:0 0 14px">Descargar: <a style="color:inherit" href="archivos/Planos_Central_de_Mezclas_Morelia.pdf">planos en PDF</a>, <a style="color:inherit" href="archivos/Planos_Central_de_Mezclas_Morelia.dxf">AutoCAD (DXF)</a>, <a style="color:inherit" href="archivos/Central_de_Mezclas_Morelia.ifc">modelo BIM (IFC)</a></p><div id="pt"></div><div id="pw"><img id="pi" alt=""></div></section>
-<footer><p>Medidas propuestas para un local tipo; se ajustan cuando haya predio. Para licencia y obra se necesitan planos firmados por el responsable de obra y las ingenierías.</p></footer>
+<section id="modelo"><div class="w"><h2>Modelo</h2><p>Gira, acerca y toca cualquier equipo para ver su medida y para qué mezcla es.</p></div><div id="bar"></div>
+<div id="v"><div id="msg">Cargando el modelo…</div><canvas id="c" aria-label="Modelo 3D de la central"></canvas><div id="lab"></div><div id="inf" hidden></div>
+<div id="pad"><span></span><button data-k="w" aria-label="Avanzar">↑</button><span></span><button data-k="a" aria-label="Girar a la izquierda">↺</button><button data-k="s" aria-label="Retroceder">↓</button><button data-k="d" aria-label="Girar a la derecha">↻</button></div></div></section>
+<div id="lin" class="w"><button data-r="13"><img class="m" src="v-cuartoB.jpg" alt=""><b>Oncología</b>Cabina B2 (quimioterapia, hematooncológicos y biológicos). 15.18 m²<em>Ver en el modelo</em></button><button data-r="15"><img class="m" src="v-cuartoA.jpg" alt=""><b>Nutrición, hematología y sueros</b>Campana de flujo laminar (nutrición parenteral, sueros y hematológicos no citotóxicos). 14.72 m²<em>Ver en el modelo</em></button><button data-r="17"><img class="m" src="v-cuartoC.jpg" alt=""><b>Antibióticos</b>Cabina A2 (penicilinas y cefalosporinas). 13.34 m²<em>Ver en el modelo</em></button></div>
+<style>#cor figure+figure{margin-top:clamp(36px,5vw,72px)}</style>
+<section id="cor" class="w s r"><div><h2>Cortes y fachada</h2><p class="n">Los muros de las áreas limpias llegan a la losa. Entre plafón y losa quedan 1.20 m para ductos y filtros.</p></div><div><figure><img class="m" loading="lazy" src="d-corte-ns.jpg" alt="Corte norte-sur"></figure><figure><img class="m" loading="lazy" src="d-corte-we.jpg" alt="Corte poniente-oriente"></figure><figure><img class="m" loading="lazy" src="d-fachada.jpg" alt="Fachada norte"></figure></div></section>
+<style>
+#planos{border-top:1px solid #111}#pt{display:grid}#pt button{text-align:left;border-bottom:1px solid var(--l);display:flex;gap:16px;align-items:center}#pt button span{color:var(--g);width:44px}#pt button[aria-pressed=true]{font-weight:600;border-color:#111}#pt button[aria-pressed=true] span{color:#111}
+#pw{overflow:auto;border:1px solid var(--l);max-height:88vh}#pw img{cursor:zoom-in}#pw.z img{width:260%;cursor:zoom-out}
+#g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}#g figure{grid-column:span 6}#g figure:nth-child(3n+1){grid-column:1/-1}#g img{aspect-ratio:18/11;object-fit:cover}#g figure:nth-child(3n+1) img{aspect-ratio:2/1}
+@media(max-width:820px){#g figure{grid-column:1/-1}#g figure:nth-child(3n+1) img{aspect-ratio:18/11}#pt{grid-template-columns:1fr 1fr;column-gap:16px}#pt button{gap:8px;font-size:14px}}
+</style>
+<section id="planos" class="w s r"><div><h2 style="margin-bottom:22px">Planos</h2><div id="pt"></div></div><div><div id="pw"><img class="m" id="pi" alt=""></div><p class="n">Toca el plano para acercarlo.</p></div></section>
+<section id="imagenes" class="w" style="padding-top:clamp(40px,5vw,72px)"><h2 style="padding-bottom:28px">Imágenes</h2><div id="g"><figure><img class="m" loading="lazy" src="v-axo.jpg" alt="" style="object-fit:contain;background:#fff"><figcaption>Vista general sin cubierta</figcaption></figure><figure><img class="m" loading="lazy" src="v-antesalaB.jpg" alt=""><figcaption>Antesala de oncología</figcaption></figure><figure><img class="m" loading="lazy" src="v-almacen.jpg" alt=""><figcaption>Almacén de citotóxicos</figcaption></figure><figure><img class="m" loading="lazy" src="v-azotea.jpg" alt=""><figcaption>Azotea con los equipos de aire</figcaption></figure><figure><img class="m" loading="lazy" src="v-acondicionamiento.jpg" alt=""><figcaption>Acondicionamiento</figcaption></figure><figure><img class="m" loading="lazy" src="v-pasillo.jpg" alt=""><figcaption>Pasillo</figcaption></figure></div></section>
+<style>#archivos ul{list-style:none;margin:0;padding:0;border-top:1px solid #111}#archivos li{border-bottom:1px solid var(--l)}#archivos li a{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-size:20px;font-weight:500;text-decoration:none}#archivos li a:hover{text-decoration:underline}#archivos li span{color:var(--g);font-weight:400;font-size:16px}
+footer{background:#111;color:#fff;padding-block:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}footer p{max-width:56ch}@media(max-width:820px){footer{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="archivos" class="w s r"><h2>Archivos</h2><ul><li><a href="archivos/Planos_Central_de_Mezclas_Morelia.pdf">Juego de planos<span>PDF</span></a></li><li><a href="archivos/Planos_Central_de_Mezclas_Morelia.dxf" download>Dibujo para AutoCAD<span>DXF</span></a></li><li><a href="archivos/Central_de_Mezclas_Morelia.ifc" download>Modelo para Revit o ArchiCAD<span>IFC</span></a></li></ul></section>
+<footer class="w"><p>Ing. Erika Yunuen Calderón Vázquez<br>Morelia, Michoacán, 2026</p><p>Medidas propuestas para un local tipo; se ajustan cuando haya predio. Para licencia y obra se requieren planos firmados por el responsable de obra y las ingenierías.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 {const $=s=>document.querySelector(s),T=window.THREE;
-$('#gg').innerHTML=[['exterior','Fachada norte'],['cuartoB','Cuarto B, oncología'],['cuartoA','Cuarto A, nutrición, hematología y sueros'],['cuartoC','Cuarto C, antibióticos'],['antesalaB','Antesala B'],['pasillo','Pasillo'],['acondicionamiento','Acondicionamiento'],['almacen','Almacén de citotóxicos'],['azotea','Azotea'],['axo','Vista general']].map(v=>`<figure><img loading="lazy" src="v-${v[0]}.jpg" alt="${v[1]}"><figcaption>${v[1]}</figcaption></figure>`).join('');
 const PL=[['A-00','Perspectivas'],['A-01','Planta'],['A-02','Equipo'],['A-03','Presiones y flujos'],['A-04','Plafón'],['A-05','Azotea'],['A-06','Cortes y fachada'],['A-07','Cuadros'],['A-08','Cuartos'],['A-09','Áreas de apoyo']];
-$('#pt').innerHTML=PL.map((p,i)=>`<button data-i="${i}">${p[0]} ${p[1]}</button>`).join('');
+$('#pt').innerHTML=PL.map((p,i)=>`<button data-i="${i}"><span>${p[0]}</span>${p[1]}</button>`).join('');
 const plan=i=>{$('#pi').src=PL[i][0]+'.jpg';$('#pi').alt='Plano '+PL[i].join(' ');document.querySelectorAll('#pt button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
 $('#pt').onclick=e=>{const b=e.target.closest('button');b&&plan(+b.dataset.i)};plan(1);
 $('#pw').onclick=e=>{const w=$('#pw'),r=w.getBoundingClientRect(),x=(e.clientX-r.left+w.scrollLeft)/w.scrollWidth,y=(e.clientY-r.top+w.scrollTop)/w.scrollHeight;w.classList.toggle('z');w.scrollLeft=x*w.scrollWidth-r.width/2;w.scrollTop=y*w.scrollHeight-r.height/2};
@@ -68,7 +86,7 @@ for(const k of['base','flujos','aire','cap','toque'])grp(k);
 const cube=new T.BoxGeometry(1,1,1),cy=new T.CylinderGeometry(1,1,1,24);
 const box=(g,x0,y0,z0,x1,y1,z1,m)=>{const o=new T.Mesh(cube,m);o.scale.set(x1-x0,z1-z0,y1-y0);o.position.set((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);g.add(o);return o};
 const cyl=(g,x,y,z0,z1,r,m)=>{const o=new T.Mesh(cy,m);o.scale.set(r,z1-z0,r);o.position.set(x,(z0+z1)/2,y);g.add(o);return o};
-const CP=M(0x3a2f33);for(const[a,b,c,d,z0,z1]of D.walls)if(z0<2.8&&z1>2.8)box(G.cap,a,b,2.8,c,d,2.806,CP);
+const CP=M(0x2e2e2e);for(const[a,b,c,d,z0,z1]of D.walls)if(z0<2.8&&z1>2.8)box(G.cap,a,b,2.8,c,d,2.806,CP);
 // zonas para tocar
 const NV=new T.MeshBasicMaterial({visible:false}),PC={'B':0x9cc4ec,'C':0xb5dcb5,'D':0xf6dd92,'H':0xe9bfd2,'I':0xd4d4d4,'I dedicado':0xc7aee0},tint=[];
 for(const r of D.rooms)for(const q of r.id=='07'?[r.b,[3.95,4.95,5.85,6.85]]:[r.b]){const o=box(G.toque,q[0],q[1],-.01,q[2],q[3],.003,NV);o.userData={r};const t=box(G.base,q[0],q[1],.002,q[2],q[3],.006,M(PC[r.c]??0xffffff,{roughness:.4}));t.userData={r};tint.push(t)}
@@ -82,8 +100,11 @@ cyl(G.aire,10.8,5.42,2.7,4.55,.13,M(0xc22b2b));duct([[10.8,5.42],[10.8,3.92]],4.
 // flujos
 const FC={personal:0x2360c4,insumos:0xd9601a,mezclas:0x1b8a5a,residuos:0xc22b2b};
 for(const k in D.flow)for(const p of D.flow[k]){const m=M(FC[k]),z=1.25+Object.keys(FC).indexOf(k)*.06,v=p.map(q=>new T.Vector3(q[0],z,q[1]));for(let i=1;i<v.length;i++){const a=v[i-1],b=v[i],o=new T.Mesh(cy,m),d=b.clone().sub(a);o.scale.set(.045,d.length()+.03,.045);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());G.flujos.add(o);if(i==v.length-1){const c=new T.Mesh(new T.ConeGeometry(.15,.36,16),m);c.position.copy(b);c.quaternion.copy(o.quaternion);G.flujos.add(c)}}}
+// monocromo o color por área
+const ink=new Set(['junta','corte','negro','gris']);const tone=c=>{const l=c.r*.3+c.g*.59+c.b*.11;return .30+.62*Math.pow(l,.45)};
+const mono=on=>{for(const k in MM){const m=MM[k];m.userData.c??=m.color.clone();m.color.copy(m.userData.c);if(on){const n=k.replace(/[01]$/,'').replace(/undefined$/,''),v=ink.has(n)?.09:n.startsWith('hoja')?.34:n=='guinda'||n=='celosia'?.10:n=='asfalto'?.16:n=='pasto'?.48:n=='adoquin'||n=='concreto'?.62:n=='tierra'||n=='tronco'?.14:n.startsWith('piso')?.80:tone(m.userData.c);m.color.setRGB(v,v,v)}if(m.emissiveIntensity&&m.emissive.r+m.emissive.g+m.emissive.b>0)m.emissive.copy(m.color)}};
 // cámara
-const O={t:new T.Vector3(7.7,.5,7.4),r:25,a:-.55,e:.85},K={x:.9,y:1.9,a:Math.PI,p:0},keys={};let mode='int',dirty=2,anim=null;const st={techo:0,flujos:0,presion:0,nombres:1,bajo:0};
+const O={t:new T.Vector3(7.7,.5,7.4),r:25,a:-.55,e:.85},K={x:.9,y:1.9,a:Math.PI,p:0},keys={};let mode='int',dirty=2,anim=null;const st={color:0,techo:0,flujos:0,presion:0,nombres:1,bajo:0};
 const phone=()=>cv.clientWidth<600;
 const place=()=>{if(mode=='walk'){cam.fov=68;cam.position.set(K.x,1.62,K.y);cam.lookAt(K.x-Math.sin(K.a)*Math.cos(K.p),1.62+Math.sin(K.p),K.y-Math.cos(K.a)*Math.cos(K.p))}else{cam.fov=42;const c=Math.cos(O.e);cam.position.set(O.t.x+O.r*c*Math.sin(O.a),O.t.y+O.r*Math.sin(O.e),O.t.z+O.r*c*Math.cos(O.a));cam.lookAt(O.t)}cam.updateProjectionMatrix()};
 const LB=D.rooms.map(r=>{const e=document.createElement('span');e.textContent=r.n;e.style.setProperty('--k',css(r.l));$('#lab').append(e);return{r,e,v:new T.Vector3((r.b[0]+r.b[2])/2,.1,(r.b[1]+r.b[3])/2)}});
@@ -94,12 +115,12 @@ let last=0;const tick=t=>{const dt=Math.min(.05,(t-last)/1e3);last=t;if(mode=='w
  if(anim){anim.k=Math.min(1,anim.k+dt*1.6);const q=1-(1-anim.k)**3;O.t.lerpVectors(anim.f.t,anim.g.t,q);for(const p of['r','a','e'])O[p]=anim.f[p]+(anim.g[p]-anim.f[p])*q;if(anim.k==1)anim=null;dirty=dirty||1}
  if(dirty||cv._w!=cv.parentNode.clientWidth||cv._h!=cv.parentNode.clientHeight)draw();requestAnimationFrame(tick)};
 const fly=(x,y,r,a,e,z=.5)=>{const g={t:new T.Vector3(x,z,y),r,a,e};if(matchMedia('(prefers-reduced-motion:reduce)').matches){O.t.copy(g.t);Object.assign(O,{r,a,e});dirty=1}else anim={k:0,f:{t:O.t.clone(),r:O.r,a:O.a,e:O.e},g}};
-const apply=()=>{const ext=mode=='ext',wk=mode=='walk',low=mode=='int'&&st.bajo,vis={floor:1,patio:1,eq:1,duct:!low&&(ext||wk),site:ext||wk,tree:ext||wk,wall:!low,cut:low,cap:mode=='int'&&!low,ext:ext||wk,roof:ext||wk,ceil:wk||ext,dext:ext,dwalk:wk||mode=='int'&&!low,dopen:low,dclosed:0,flujos:!ext&&st.flujos,aire:mode=='int'&&st.techo,base:!ext&&st.presion,toque:1};for(const k in G)G[k].visible=!!vis[k];G.toque.children.forEach(o=>o.visible=!(o.userData.a&&o.userData.a[9]=='Azotea'&&!ext));S.fog.far=ext||wk?110:300;S.background.set(mode=='int'?0xf1f0ed:0xcfdde8);S.fog.color.copy(S.background);R.toneMappingExposure=wk?1.05:mode=='int'?.86:.95;$('#pad').style.display=mode=='walk'?'grid':'none';
- document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m?b.dataset.m==mode:!!st[b.dataset.s]));document.querySelectorAll('#bar [data-s]').forEach(b=>b.disabled=ext);dirty=2};
+const apply=()=>{mono(!st.color);document.documentElement.classList.toggle('col',!!st.color);const ext=mode=='ext',wk=mode=='walk',low=mode=='int'&&st.bajo,vis={floor:1,patio:1,eq:1,duct:!low&&(ext||wk),site:ext||wk,tree:ext||wk,wall:!low,cut:low,cap:mode=='int'&&!low,ext:ext||wk,roof:ext||wk,ceil:wk||ext,dext:ext,dwalk:wk||mode=='int'&&!low,dopen:low,dclosed:0,flujos:!ext&&st.flujos,aire:mode=='int'&&st.techo,base:!ext&&st.presion,toque:1};for(const k in G)G[k].visible=!!vis[k];G.toque.children.forEach(o=>o.visible=!(o.userData.a&&o.userData.a[9]=='Azotea'&&!ext));S.fog.far=ext||wk?110:300;S.background.set(mode=='int'?0xf4f4f3:st.color?0xcfdde8:0xe4e4e3);S.fog.color.copy(S.background);R.toneMappingExposure=wk?1.05:mode=='int'?.86:.95;$('#pad').style.display=mode=='walk'?'grid':'none';
+ document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m?b.dataset.m==mode:!!st[b.dataset.s]));document.querySelectorAll('#bar [data-s]').forEach(b=>b.disabled=ext&&b.dataset.s!='color');dirty=2};
 const setM=m=>{mode=m;const s=phone()?1.68:1;$('#inf').hidden=true;if(m=='ext')fly(7.7,6.5,27*s,Math.PI+.55,.42,1.6);if(m=='int')fly(7.7,7.4,24*s,-.3,1.0);if(m=='walk'){K.x=1.0;K.y=-3.2;K.a=Math.PI;K.p=.05;show('Recorrido','Camina con las flechas o los botones. Arrastra para voltear.','')}apply()};
-$('#bar').innerHTML=[['m','ext','Exterior'],['m','int','Interior'],['m','walk','Recorrer'],0,['s','nombres','Nombres'],['s','presion','Clases de aire'],['s','flujos','Flujos'],['s','techo','Ductos y HEPA'],['s','bajo','Muros bajos']].map(b=>b?`<button data-${b[0]}="${b[1]}">${b[2]}</button>`:'<i></i>').join('');
+$('#bar').innerHTML=[['m','ext','Exterior'],['m','int','Interior'],['m','walk','Recorrer'],0,['s','nombres','Nombres'],['s','presion','Clases de aire'],['s','flujos','Flujos'],['s','techo','Ductos y HEPA'],['s','bajo','Muros bajos'],['s','color','Color por área']].map(b=>b?`<button data-${b[0]}="${b[1]}">${b[2]}</button>`:'<i></i>').join('');
 $('#bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)setM(b.dataset.m);else{st[b.dataset.s]^=1;if(b.dataset.s=='flujos'&&st.flujos)show('Flujos','Azul: personal. Naranja: insumos. Verde: mezclas terminadas. Rojo: residuos.','');if(b.dataset.s=='presion'&&st.presion)show('Clases de aire','Azul: clase B. Verde: C. Amarillo: D. Rosa: H. Gris: I. Lila: I dedicado. Blanco: no clasificada.','');apply()}};
-const show=(b,p,l)=>{const i=$('#inf');i.hidden=false;i.style.setProperty('--k',css(l));i.innerHTML='<b></b><p></p><button aria-label="Cerrar">×</button>';i.querySelector('b').textContent=b;i.querySelector('p').textContent=p;i.querySelector('button').onclick=()=>i.hidden=true};
+const show=(b,p,l)=>{const i=$('#inf');i.hidden=false;i.style.setProperty('--k',st.color?css(l):'#111');i.innerHTML='<b></b><p></p><button aria-label="Cerrar">×</button>';i.querySelector('b').textContent=b;i.querySelector('p').textContent=p;i.querySelector('button').onclick=()=>i.hidden=true};
 const showR=r=>show(r.id+' '+r.n,`${r.a.toFixed(2)} m². Clase ${r.c}. Presión: ${r.p}.`+(r.m?` Para ${r.m}.`:''),r.l);
 $('#lin').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=D.rooms.find(q=>q.id==b.dataset.r);if(mode!='int')setM('int');fly((r.b[0]+r.b[2])/2-.8,(r.b[1]+r.b[3])/2,phone()?13:8.5,r.id=='17'?Math.PI-.3:-.3,.95);showR(r);$('#v').scrollIntoView({block:'center'})};
 const ray=new T.Raycaster(),tap=(x,y)=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2),cam);const v=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};for(const h of ray.intersectObjects(['toque',mode=='ext'?'ext':mode=='walk'||!st.bajo?'wall':'cut'].map(k=>G[k]),true)){if(!v(h.object)||h.object.userData.m?.startsWith('vidrio'))continue;let o=h.object;while(o&&!o.userData.a&&!o.userData.r&&!o.userData.o)o=o.parent;if(!o)return;const u=o.userData;if(u.r)return showR(u.r);if(u.o)return show(u.o.id+' Pass-box',u.o.n+'.','');const a=u.a,r=D.rooms.find(q=>q.id==a[9]);return show(a[2],`${/\d/.test(a[1])?'Folio '+a[1]+'. ':''}${Math.round(a[5]*100)} x ${Math.round(a[6]*100)} x ${Math.round(a[7]*100)} cm. ${r?r.n:a[9]}.`+(r?.m?` Para ${r.m}.`:''),a[10])}};

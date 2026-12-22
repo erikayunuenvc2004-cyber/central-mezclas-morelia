@@ -1,5 +1,5 @@
-# Central de Mezclas Estériles de Morelia
+# Central de Mezclas Estériles, Morelia
 
-Anteproyecto arquitectónico: planos 2D y modelo 3D.
+Anteproyecto arquitectónico: planta, cortes, modelo 3D e imágenes.
 
-Elaboró: Ing. Erika Yunuen Calderón Vázquez
+Ing. Erika Yunuen Calderón Vázquez, 2026
