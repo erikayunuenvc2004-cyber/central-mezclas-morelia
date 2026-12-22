@@ -1,5 +1,7 @@
-# Central de Mezclas Estériles, Morelia
+# Central de Mezclas Estériles
 
-Anteproyecto arquitectónico: planta, cortes, modelo 3D e imágenes.
+Morelia, Michoacán. Anteproyecto, 2026.
 
-Ing. Erika Yunuen Calderón Vázquez, 2026
+Yunuen Calderón
+
+https://erikayunuenvc2004-cyber.github.io/central-mezclas-morelia/
