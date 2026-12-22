@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Modelo 3D, Central de Mezclas de Morelia</title>
+<meta name="author" content="Yunuen Calderón"><meta name="robots" content="noindex"><meta name="description" content="Anteproyecto arquitectónico y modelo 3D de la Central de Mezclas Estériles de Morelia">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141413,#f2f1ec);--soft:light-dark(#5a5a56,#b5b4ad);--pan:light-dark(#fff,#262624);--con:light-dark(#d8d8d4,#3a3a37);--A:#e8743b;--B:#8a4bb3;--C:#2f8f5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.08;margin:0;font-weight:500}h2{font-size:30px;line-height:1.1;font-weight:500;margin:0 0 14px}
+button{font:500 15px 'Hanken Grotesk',Arial,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--con);background:var(--pan);color:var(--ink);cursor:pointer;border-radius:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid #2b7fd0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:18px 20px 12px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between}header p{margin:0;color:var(--soft)}
+#bar{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}#bar i{width:1px;background:var(--con);margin:4px 4px}
+#v{position:relative;height:min(76vh,820px);min-height:430px;background:#dfe3e4;overflow:hidden}
+#v canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#lab span{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.15 'Hanken Grotesk',Arial,sans-serif;color:#141413;background:#ffffffe0;padding:3px 6px;border-radius:2px;white-space:nowrap;border-bottom:3px solid var(--k)}
+#inf{position:absolute;left:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:var(--pan);color:var(--ink);padding:14px 16px;border-radius:3px;border-top:6px solid var(--k,#5a5a56)}
+#inf b{display:block;font-size:19px;line-height:1.2}#inf p{margin:4px 0 0;font-size:15px}#inf button{position:absolute;right:4px;top:4px;border:0;background:none;font-size:22px;width:44px;padding:0}#inf b{padding-right:36px}
+#pad{position:absolute;right:16px;bottom:16px;display:none;grid-template-columns:repeat(3,52px);gap:6px}#pad button{min-height:52px;padding:0;font-size:20px;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#141413;text-align:center;padding:20px}
+</style>
+<header><h1>Central de Mezclas Estériles de Morelia</h1><p>Anteproyecto. Ing. Erika Yunuen Calderón Vázquez</p></header>
+<div id="bar"></div>
+<div id="v"><div id="msg">Cargando el modelo…</div><canvas id="c" aria-label="Modelo 3D de la central"></canvas><div id="lab"></div><div id="inf" hidden></div>
+<div id="pad"><span></span><button data-k="w" aria-label="Avanzar">↑</button><span></span><button data-k="a" aria-label="Girar a la izquierda">↺</button><button data-k="s" aria-label="Retroceder">↓</button><button data-k="d" aria-label="Girar a la derecha">↻</button></div></div>
+<style>
+#lin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}#lin button{border:0;border-radius:0;text-align:left;padding:20px;color:#fff;min-height:120px;font-weight:400;display:block}#lin b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}
+#pl{padding:44px 20px 30px;max-width:1320px;margin:auto}#pt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#pw{overflow:auto;background:#fff;border:1px solid var(--con);max-height:86vh}#pw img{display:block;width:100%}#pw.z img{width:260%}#pw img{cursor:zoom-in}#pw.z img{cursor:zoom-out}
+footer{padding:20px;background:var(--con);color:var(--ink)}footer p{max-width:1280px;margin:0 auto}
+</style>
+<div id="lin"><button data-r="13" style="background:#6f3a94"><b>Oncología</b>Cabina B2 (quimioterapia, hematooncológicos y biológicos)</button><button data-r="15" style="background:#b8501c"><b>Nutrición, hematología y sueros</b>Campana de flujo laminar (nutrición parenteral, sueros y hematológicos no citotóxicos)</button><button data-r="17" style="background:#237047"><b>Antibióticos</b>Cabina A2 (penicilinas y cefalosporinas)</button></div>
+<style>#ga{padding:44px 20px 0;max-width:1320px;margin:auto}#gg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}#gg figure{margin:0;grid-column:span 2}#gg figure:first-child{grid-column:1/-1}#gg img{display:block;width:100%;aspect-ratio:18/11;object-fit:cover}#gg figure:first-child img{aspect-ratio:16/9}figcaption{font-size:15px;padding:6px 0 4px}@media(max-width:760px){#gg figure{grid-column:1/-1}}</style>
+<section id="ga"><h2>Vistas</h2><div id="gg"></div></section>
+<section id="pl"><h2>Planos</h2><p style="margin:0 0 14px">Descargar: <a style="color:inherit" href="archivos/Planos_Central_de_Mezclas_Morelia.pdf">planos en PDF</a>, <a style="color:inherit" href="archivos/Planos_Central_de_Mezclas_Morelia.dxf">AutoCAD (DXF)</a>, <a style="color:inherit" href="archivos/Central_de_Mezclas_Morelia.ifc">modelo BIM (IFC)</a></p><div id="pt"></div><div id="pw"><img id="pi" alt=""></div></section>
+<footer><p>Medidas propuestas para un local tipo; se ajustan cuando haya predio. Para licencia y obra se necesitan planos firmados por el responsable de obra y las ingenierías.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{const $=s=>document.querySelector(s),T=window.THREE;
+$('#gg').innerHTML=[['exterior','Fachada norte'],['cuartoB','Cuarto B, oncología'],['cuartoA','Cuarto A, nutrición, hematología y sueros'],['cuartoC','Cuarto C, antibióticos'],['antesalaB','Antesala B'],['pasillo','Pasillo'],['acondicionamiento','Acondicionamiento'],['almacen','Almacén de citotóxicos'],['azotea','Azotea'],['axo','Vista general']].map(v=>`<figure><img loading="lazy" src="v-${v[0]}.jpg" alt="${v[1]}"><figcaption>${v[1]}</figcaption></figure>`).join('');
+const PL=[['A-00','Perspectivas'],['A-01','Planta'],['A-02','Equipo'],['A-03','Presiones y flujos'],['A-04','Plafón'],['A-05','Azotea'],['A-06','Cortes y fachada'],['A-07','Cuadros'],['A-08','Cuartos'],['A-09','Áreas de apoyo']];
+$('#pt').innerHTML=PL.map((p,i)=>`<button data-i="${i}">${p[0]} ${p[1]}</button>`).join('');
+const plan=i=>{$('#pi').src=PL[i][0]+'.jpg';$('#pi').alt='Plano '+PL[i].join(' ');document.querySelectorAll('#pt button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+$('#pt').onclick=e=>{const b=e.target.closest('button');b&&plan(+b.dataset.i)};plan(1);
+$('#pw').onclick=e=>{const w=$('#pw'),r=w.getBoundingClientRect(),x=(e.clientX-r.left+w.scrollLeft)/w.scrollWidth,y=(e.clientY-r.top+w.scrollTop)/w.scrollHeight;w.classList.toggle('z');w.scrollLeft=x*w.scrollWidth-r.width/2;w.scrollTop=y*w.scrollHeight-r.height/2};
+const go=async()=>{
+const[D,Q,BN]=await Promise.all([fetch('modelo.json').then(r=>r.json()),fetch('malla.json').then(r=>r.json()),fetch('vertices.json').then(r=>r.json()).then(j=>Uint8Array.from(atob(j.b64),c=>c.charCodeAt(0)).buffer)]);
+const LC={A:0xe8743b,B:0x7b3fa0,C:0x2f8f5b,'':0x6b7680},LF={A:0xf6d3bf,B:0xdcc6ea,C:0xc4e6d2,'':0xe2e4e3},css=l=>'#'+LC[l].toString(16).padStart(6,'0');
+const cv=$('#c'),R=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+const S=new T.Scene();S.background=new T.Color(0xdfe3e4);S.fog=new T.Fog(0xdfe3e4,45,110);
+const cam=new T.PerspectiveCamera(42,1,.05,200);
+S.add(new T.HemisphereLight(0xffffff,0xd9d4cb,1.1));const sun=new T.DirectionalLight(0xfff1dd,2.2);sun.position.set(-7,20,-9);sun.target.position.set(7.7,0,7.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(sun,sun.target);
+// reflejos de interior: cuarto claro con lámparas
+{const e=new T.Scene(),r=new T.Mesh(new T.BoxGeometry(12,6,12),new T.MeshBasicMaterial({color:0xaeb2b5,side:T.BackSide}));e.add(r);for(const[x,z]of[[-3,-3],[3,-3],[-3,3],[3,3],[0,0]]){const l=new T.Mesh(new T.BoxGeometry(2.4,.05,.7),new T.MeshBasicMaterial({color:new T.Color(9,9,8.6)}));l.position.set(x,2.9,z);e.add(l)}const f=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshBasicMaterial({color:0x6d6f72}));f.rotation.x=-Math.PI/2;f.position.y=-2.9;e.add(f);const p=new T.PMREMGenerator(R);S.environment=p.fromScene(e,.03).texture}
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+const mc={},M=(c,o={})=>mc[c+JSON.stringify(o)]??=new T.MeshStandardMaterial({color:c,roughness:.6,...o});
+const G={};const grp=n=>G[n]??=(()=>{const g=new T.Group();S.add(g);return g})();
+const MM={},bm=(n,sm)=>MM[n+sm]??=(()=>{const[c,ro,me,em]=Q.m[n],gl=n.startsWith('vidrio'),m=new T.MeshStandardMaterial({color:new T.Color(c[0],c[1],c[2]),roughness:gl?.05:ro,metalness:me,flatShading:!sm,side:T.DoubleSide});if(gl){m.transparent=true;m.opacity=.22;m.depthWrite=false}else if(c[3]<1){m.transparent=true;m.opacity=.8}if(em){m.emissive=m.color.clone();m.emissiveIntensity=Math.min(1.1,em*.35)}return m})();
+const PA=new Int16Array(BN,0,Q.np),IA=new Uint16Array(BN,Q.io);
+for(const[g,m,sm,v0,nv,i0,ni]of Q.c){const b=new T.BufferGeometry(),p=new Float32Array(nv*3);for(let k=0;k<nv*3;k++)p[k]=PA[v0*3+k]/1000;b.setAttribute('position',new T.BufferAttribute(p,3));b.setIndex(new T.BufferAttribute(IA.subarray(i0,i0+ni),1));if(sm)b.computeVertexNormals();else b.setAttribute('normal',new T.BufferAttribute(new Float32Array(nv*3).map((_,k)=>k%3==1?1:0),3));const o=new T.Mesh(b,bm(m,sm));o.castShadow=!m.startsWith('vidrio')&&g!='ceil';o.receiveShadow=true;o.userData.m=m;grp(g).add(o)}
+for(const k of['base','flujos','aire','cap','toque'])grp(k);
+const cube=new T.BoxGeometry(1,1,1),cy=new T.CylinderGeometry(1,1,1,24);
+const box=(g,x0,y0,z0,x1,y1,z1,m)=>{const o=new T.Mesh(cube,m);o.scale.set(x1-x0,z1-z0,y1-y0);o.position.set((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);g.add(o);return o};
+const cyl=(g,x,y,z0,z1,r,m)=>{const o=new T.Mesh(cy,m);o.scale.set(r,z1-z0,r);o.position.set(x,(z0+z1)/2,y);g.add(o);return o};
+const CP=M(0x3a2f33);for(const[a,b,c,d,z0,z1]of D.walls)if(z0<2.8&&z1>2.8)box(G.cap,a,b,2.8,c,d,2.806,CP);
+// zonas para tocar
+const NV=new T.MeshBasicMaterial({visible:false}),PC={'B':0x9cc4ec,'C':0xb5dcb5,'D':0xf6dd92,'H':0xe9bfd2,'I':0xd4d4d4,'I dedicado':0xc7aee0},tint=[];
+for(const r of D.rooms)for(const q of r.id=='07'?[r.b,[3.95,4.95,5.85,6.85]]:[r.b]){const o=box(G.toque,q[0],q[1],-.01,q[2],q[3],.003,NV);o.userData={r};const t=box(G.base,q[0],q[1],.002,q[2],q[3],.006,M(PC[r.c]??0xffffff,{roughness:.4}));t.userData={r};tint.push(t)}
+for(const a of[...D.eq,...D.yard.map(a=>[...a,'Patio','']),...D.roof.map(a=>[...a,'Azotea',''])]){const z=a[9]=='Azotea'?4.28:0;box(G.toque,a[3],a[4],z,a[3]+a[5],a[4]+a[6],z+a[7],NV).userData={a}}
+for(const o of D.open)if(o.t=='pb'){const b=o.b,e=.17;box(G.toque,b[0]-(o.h?0:e),b[1]-(o.h?e:0),o.z[0],b[2]+(o.h?0:e),b[3]+(o.h?e:0),o.z[1],NV).userData={o}}
+// aire
+for(const[r,x,y]of D.hepa){const v=r=='11',l=D.rooms.find(q=>q.id==r).l;box(G.aire,x-(v?.3:.61),y-(v?.61:.3),2.74,x+(v?.3:.61),y+(v?.61:.3),3.2,M(0xd5ecf4));cyl(G.aire,x,y,3.2,3.55,.1,M(LC[l]))}
+const duct=(p,z,s,m)=>{for(let i=1;i<p.length;i++){const[a,b]=[p[i-1],p[i]];box(G.aire,Math.min(a[0],b[0])-s,Math.min(a[1],b[1])-s,z,Math.max(a[0],b[0])+s,Math.max(a[1],b[1])+s,z+.28,m).castShadow=true}};
+duct([[2.2,1.1],[2.2,3.8],[7.2,3.8],[7.2,6.7],[11.8,6.7]],3.55,.17,M(LC.B));duct([[1.5,2.7],[1.5,4.6],[4.9,4.6],[4.9,9.9]],3.55,.15,M(LC['']));duct([[13.17,12.2],[13.17,10.05],[7.2,10.05]],3.55,.17,M(LC.A));duct([[11.2,13],[7.2,13]],3.55,.16,M(LC.C));
+cyl(G.aire,10.8,5.42,2.7,4.55,.13,M(0xc22b2b));duct([[10.8,5.42],[10.8,3.92]],4.35,.11,M(0xc22b2b));
+// flujos
+const FC={personal:0x2360c4,insumos:0xd9601a,mezclas:0x1b8a5a,residuos:0xc22b2b};
+for(const k in D.flow)for(const p of D.flow[k]){const m=M(FC[k]),z=1.25+Object.keys(FC).indexOf(k)*.06,v=p.map(q=>new T.Vector3(q[0],z,q[1]));for(let i=1;i<v.length;i++){const a=v[i-1],b=v[i],o=new T.Mesh(cy,m),d=b.clone().sub(a);o.scale.set(.045,d.length()+.03,.045);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());G.flujos.add(o);if(i==v.length-1){const c=new T.Mesh(new T.ConeGeometry(.15,.36,16),m);c.position.copy(b);c.quaternion.copy(o.quaternion);G.flujos.add(c)}}}
+// cámara
+const O={t:new T.Vector3(7.7,.5,7.4),r:25,a:-.55,e:.85},K={x:.9,y:1.9,a:Math.PI,p:0},keys={};let mode='int',dirty=2,anim=null;const st={techo:0,flujos:0,presion:0,nombres:1,bajo:0};
+const phone=()=>cv.clientWidth<600;
+const place=()=>{if(mode=='walk'){cam.fov=68;cam.position.set(K.x,1.62,K.y);cam.lookAt(K.x-Math.sin(K.a)*Math.cos(K.p),1.62+Math.sin(K.p),K.y-Math.cos(K.a)*Math.cos(K.p))}else{cam.fov=42;const c=Math.cos(O.e);cam.position.set(O.t.x+O.r*c*Math.sin(O.a),O.t.y+O.r*Math.sin(O.e),O.t.z+O.r*c*Math.cos(O.a));cam.lookAt(O.t)}cam.updateProjectionMatrix()};
+const LB=D.rooms.map(r=>{const e=document.createElement('span');e.textContent=r.n;e.style.setProperty('--k',css(r.l));$('#lab').append(e);return{r,e,v:new T.Vector3((r.b[0]+r.b[2])/2,.1,(r.b[1]+r.b[3])/2)}});
+const draw=()=>{const w=cv.parentNode.clientWidth,h=cv.parentNode.clientHeight;if(cv._w!=w||cv._h!=h){R.setSize(w,h,false);cv._w=w;cv._h=h}cam.aspect=w/h;place();if(dirty>1)R.shadowMap.needsUpdate=true;R.render(S,cam);dirty=0;
+ const on=st.nombres&&mode=='int',used=[];for(const{r,e,v}of LB){const p=v.clone().project(cam),x=(p.x+1)/2*w,y=(1-p.y)/2*h,W=e.offsetWidth||r.n.length*7.5+12;let ok=on&&p.z<1&&x>0&&x<w&&y>0&&y<h;if(ok&&used.some(u=>Math.abs(u[0]-x)<(u[2]+W)/2&&Math.abs(u[1]-y)<24))ok=false;if(ok)used.push([x,y,W]);e.style.visibility=ok?'':'hidden';e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}};
+const hit=(x,y)=>D.walls.some(w=>w[4]<1.6&&x>w[0]-.22&&x<w[2]+.22&&y>w[1]-.22&&y<w[3]+.22)||D.eq.some(a=>a[0]!='mirror'&&a[0]!='panelx'&&x>a[3]-.12&&x<a[3]+a[5]+.12&&y>a[4]-.12&&y<a[4]+a[6]+.12);
+let last=0;const tick=t=>{const dt=Math.min(.05,(t-last)/1e3);last=t;if(mode=='walk'){const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),g=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);if(f||g){K.a+=g*1.7*dt;const v=f*2.1*dt,nx=K.x-Math.sin(K.a)*v,ny=K.y-Math.cos(K.a)*v;if(!hit(nx,K.y))K.x=nx;if(!hit(K.x,ny))K.y=ny;dirty=dirty||1}}
+ if(anim){anim.k=Math.min(1,anim.k+dt*1.6);const q=1-(1-anim.k)**3;O.t.lerpVectors(anim.f.t,anim.g.t,q);for(const p of['r','a','e'])O[p]=anim.f[p]+(anim.g[p]-anim.f[p])*q;if(anim.k==1)anim=null;dirty=dirty||1}
+ if(dirty||cv._w!=cv.parentNode.clientWidth||cv._h!=cv.parentNode.clientHeight)draw();requestAnimationFrame(tick)};
+const fly=(x,y,r,a,e,z=.5)=>{const g={t:new T.Vector3(x,z,y),r,a,e};if(matchMedia('(prefers-reduced-motion:reduce)').matches){O.t.copy(g.t);Object.assign(O,{r,a,e});dirty=1}else anim={k:0,f:{t:O.t.clone(),r:O.r,a:O.a,e:O.e},g}};
+const apply=()=>{const ext=mode=='ext',wk=mode=='walk',low=mode=='int'&&st.bajo,vis={floor:1,patio:1,eq:1,duct:!low&&(ext||wk),site:ext||wk,tree:ext||wk,wall:!low,cut:low,cap:mode=='int'&&!low,ext:ext||wk,roof:ext||wk,ceil:wk||ext,dext:ext,dwalk:wk||mode=='int'&&!low,dopen:low,dclosed:0,flujos:!ext&&st.flujos,aire:mode=='int'&&st.techo,base:!ext&&st.presion,toque:1};for(const k in G)G[k].visible=!!vis[k];G.toque.children.forEach(o=>o.visible=!(o.userData.a&&o.userData.a[9]=='Azotea'&&!ext));S.fog.far=ext||wk?110:300;S.background.set(mode=='int'?0xf1f0ed:0xcfdde8);S.fog.color.copy(S.background);R.toneMappingExposure=wk?1.05:mode=='int'?.86:.95;$('#pad').style.display=mode=='walk'?'grid':'none';
+ document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m?b.dataset.m==mode:!!st[b.dataset.s]));document.querySelectorAll('#bar [data-s]').forEach(b=>b.disabled=ext);dirty=2};
+const setM=m=>{mode=m;const s=phone()?1.68:1;$('#inf').hidden=true;if(m=='ext')fly(7.7,6.5,27*s,Math.PI+.55,.42,1.6);if(m=='int')fly(7.7,7.4,24*s,-.3,1.0);if(m=='walk'){K.x=1.0;K.y=-3.2;K.a=Math.PI;K.p=.05;show('Recorrido','Camina con las flechas o los botones. Arrastra para voltear.','')}apply()};
+$('#bar').innerHTML=[['m','ext','Exterior'],['m','int','Interior'],['m','walk','Recorrer'],0,['s','nombres','Nombres'],['s','presion','Clases de aire'],['s','flujos','Flujos'],['s','techo','Ductos y HEPA'],['s','bajo','Muros bajos']].map(b=>b?`<button data-${b[0]}="${b[1]}">${b[2]}</button>`:'<i></i>').join('');
+$('#bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)setM(b.dataset.m);else{st[b.dataset.s]^=1;if(b.dataset.s=='flujos'&&st.flujos)show('Flujos','Azul: personal. Naranja: insumos. Verde: mezclas terminadas. Rojo: residuos.','');if(b.dataset.s=='presion'&&st.presion)show('Clases de aire','Azul: clase B. Verde: C. Amarillo: D. Rosa: H. Gris: I. Lila: I dedicado. Blanco: no clasificada.','');apply()}};
+const show=(b,p,l)=>{const i=$('#inf');i.hidden=false;i.style.setProperty('--k',css(l));i.innerHTML='<b></b><p></p><button aria-label="Cerrar">×</button>';i.querySelector('b').textContent=b;i.querySelector('p').textContent=p;i.querySelector('button').onclick=()=>i.hidden=true};
+const showR=r=>show(r.id+' '+r.n,`${r.a.toFixed(2)} m². Clase ${r.c}. Presión: ${r.p}.`+(r.m?` Para ${r.m}.`:''),r.l);
+$('#lin').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=D.rooms.find(q=>q.id==b.dataset.r);if(mode!='int')setM('int');fly((r.b[0]+r.b[2])/2-.8,(r.b[1]+r.b[3])/2,phone()?13:8.5,r.id=='17'?Math.PI-.3:-.3,.95);showR(r);$('#v').scrollIntoView({block:'center'})};
+const ray=new T.Raycaster(),tap=(x,y)=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2),cam);const v=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};for(const h of ray.intersectObjects(['toque',mode=='ext'?'ext':mode=='walk'||!st.bajo?'wall':'cut'].map(k=>G[k]),true)){if(!v(h.object)||h.object.userData.m?.startsWith('vidrio'))continue;let o=h.object;while(o&&!o.userData.a&&!o.userData.r&&!o.userData.o)o=o.parent;if(!o)return;const u=o.userData;if(u.r)return showR(u.r);if(u.o)return show(u.o.id+' Pass-box',u.o.n+'.','');const a=u.a,r=D.rooms.find(q=>q.id==a[9]);return show(a[2],`${/\d/.test(a[1])?'Folio '+a[1]+'. ':''}${Math.round(a[5]*100)} x ${Math.round(a[6]*100)} x ${Math.round(a[7]*100)} cm. ${r?r.n:a[9]}.`+(r?.m?` Para ${r.m}.`:''),a[10])}};
+const P=new Map();let mv=0,pd=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);mv=P.size>1?99:0;pd=0;anim=null};
+cv.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];mv+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,[e.clientX,e.clientY]);const pan=(x,y)=>{const k=O.r*.0011;O.t.x-=(Math.cos(O.a)*x+Math.sin(O.a)*y)*k;O.t.z-=(-Math.sin(O.a)*x+Math.cos(O.a)*y)*k};
+ if(mode=='walk'){K.a+=dx*.004;K.p=Math.max(-1,Math.min(1,K.p+dy*.004))}else if(P.size==2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)O.r=Math.max(3,Math.min(60,O.r*pd/d));pd=d;pan(dx/2,dy/2)}else if(e.buttons==2||e.shiftKey)pan(dx,dy);else{O.a-=dx*.006;O.e=Math.max(.06,Math.min(1.55,O.e+dy*.006))}dirty=dirty||1};
+cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);pd=0;if(e.type=='pointerup'&&mv<6)tap(e.clientX,e.clientY)};cv.oncontextmenu=e=>e.preventDefault();
+cv.addEventListener('wheel',e=>{if(mode=='walk')return;e.preventDefault();O.r=Math.max(3,Math.min(60,O.r*Math.exp(e.deltaY*.001)));dirty=dirty||1},{passive:false});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(mode=='walk'&&/^(arrow|[wasd]$)/.test(k)){keys[k]=1;e.preventDefault()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
+document.querySelectorAll('#pad button').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.k]=1};b.onpointerup=b.onpointercancel=()=>keys[b.dataset.k]=0});
+$('#msg').remove();setM('int');if(anim){Object.assign(O,{r:anim.g.r,a:anim.g.a,e:anim.g.e});O.t.copy(anim.g.t);anim=null}
+window.modelo={setM,st,apply,O,K,fly,draw,set:o=>{anim=null;Object.assign(O,o);if(o.x!=null)O.t.set(o.x,o.z??.5,o.y);draw()}};requestAnimationFrame(tick)};
+if(!T)$('#msg').textContent='No se pudo cargar el visor 3D. Los planos están abajo.';else go().catch(e=>{console.error(e);const m=$('#msg');if(m)m.textContent='Este navegador no pudo abrir el 3D. Los planos están abajo.'})}
+</script></body></html>
